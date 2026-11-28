@@ -1,6 +1,7 @@
 fastapi
-pydantic
-uvicorn
+uvicorn[standard]
 joblib
-pandas
-scikit-learn
+pydantic
+scikit-learn==1.6.1
+pandas==2.2.3
+numpy==2.1.3
