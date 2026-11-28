@@ -1,7 +1,7 @@
 "use strict";
 
 /* ---------- Config ---------- */
-const API_BASE = "https://mansik-santulan-score-j8oi.onrender.com";
+const API_BASE = "http://127.0.0.1:8000";
 const PREDICT_URL = `${API_BASE}/predict`;
 const CIRCUMFERENCE = 2 * Math.PI * 94; // matches r="94" on the meter circle
 const SCORE_MAX = 10;
