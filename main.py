@@ -34,8 +34,8 @@ class StudentData(BaseModel):
     stress_level:Literal['Medium','Low','Very High','High']
 
 
-    class PredictResponse(BaseModel):
-        predicted_mental_health_score:float
+class PredictResponse(BaseModel):
+    predicted_mental_health_score:float
 
 @app.get('/')
 def greet():
@@ -63,4 +63,4 @@ def predict(data: StudentData):
 
     prediction=model.predict(input_row)[0]
 
-    return PredictionResponse(predicted_mental_health_score=prediction)
+    return PredictResponse(predicted_mental_health_score=float(prediction))
