@@ -12,7 +12,7 @@ const FIELDS = {
   gender:                   { type: "enum",   options: ["Male", "Female"], label: "Gender" },
   country:                  { type: "string", label: "Country" },
   academic_level:           { type: "enum",   options: ["Undergraduate", "Graduate", "High School"], label: "Academic level" },
-  most_used_platform:       { type: "enum",   options: ["Facebook", "LinkedI", "Instagram", "Snapchat", "Twitter", "YouTube", "TikTok", "LINE", "KakaoTalk", "VKontakte", "WhatsAp", "WeChat"], label: "Platform" },
+  most_used_platform:       { type: "enum",   options: ["Facebook", "LinkedIn", "Instagram", "Snapchat", "Twitter", "YouTube", "TikTok", "LINE", "KakaoTalk", "VKontakte", "WhatsApp", "WeChat"], label: "Platform" },
   purpose_of_use:           { type: "enum",   options: ["Networking", "Entertainment", "Education", "News"], label: "Purpose of use" },
   avg_daily_usage_hours:    { type: "float",  min: 0, max: 24, label: "Daily usage" },
   daily_unlocks:            { type: "int",    min: 0, label: "Daily unlocks" },
@@ -233,7 +233,7 @@ form.addEventListener("submit", async (event) => {
   setStatus("loading", "Contacting prediction server…");
 
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 20000);
+  const timeout = setTimeout(() => controller.abort(), 70000);
 
   try {
     const response = await fetch(PREDICT_URL, {
@@ -267,7 +267,7 @@ form.addEventListener("submit", async (event) => {
     if (err.name === "AbortError") {
       message = "The request timed out. Make sure the FastAPI server is running and try again.";
     } else if (err instanceof TypeError) {
-      message = "Cannot reach the server at " + API_BASE + ". Start it with: uvicorn main:app --reload";
+      message = "Cannot reach the server at " + API_BASE + ". It may be waking up, so wait a minute and try again.";
       setApiState(false);
     }
     setStatus("error", message);
