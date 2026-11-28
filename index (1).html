@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MindMetrics – Student Mental Health Score Predictor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg-orb orb-1" aria-hidden="true"></div>
+<div class="bg-orb orb-2" aria-hidden="true"></div>
+<div class="bg-orb orb-3" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14b8a6"/><stop offset="1" stop-color="#6366f1"/></linearGradient></defs><rect width="34" height="34" rx="10" fill="url(#lg)"/><path d="M6 18h6l3-7 4 13 3-6h6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>MindMetrics</span>
+  </div>
+  <div class="api-status" id="apiStatus" role="status"><span class="dot"></span><span id="apiStatusText">Checking server…</span></div>
+</header>
+
+<main class="layout">
+  <!-- LEFT: FORM -->
+  <section class="glass form-panel" aria-labelledby="formTitle">
+    <div class="panel-head">
+      <h1 id="formTitle">Mental health score predictor</h1>
+      <p>Enter a student's profile and daily habits to estimate their mental health score.</p>
+    </div>
+
+    <form id="predictForm" novalidate>
+      <fieldset>
+        <legend><span class="ico">👤</span>Personal information</legend>
+        <div class="grid">
+          <div class="field">
+            <label for="age">Age</label>
+            <input type="number" id="age" name="age" min="10" max="100" step="1" placeholder="e.g. 20" required>
+            <small class="hint">10 – 100 years</small><small class="err" data-for="age"></small>
+          </div>
+          <div class="field">
+            <label for="gender">Gender</label>
+            <select id="gender" name="gender" required>
+              <option value="" disabled selected>Select gender</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+            </select>
+            <small class="err" data-for="gender"></small>
+          </div>
+          <div class="field full">
+            <label for="country">Country</label>
+            <select id="country" name="country" required>
+              <option value="" disabled selected>Select country</option>
+              <option value="India">India</option>
+              <option value="USA">USA</option>
+              <option value="Canada">Canada</option>
+              <option value="Australia">Australia</option>
+              <option value="UK">UK</option>
+              <option value="Germany">Germany</option>
+              <option value="Mexico">Mexico</option>
+              <option value="Turkey">Turkey</option>
+              <option value="France">France</option>
+              <option value="Other">Other</option>
+            </select>
+            <small class="err" data-for="country"></small>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="ico">🎓</span>Academic information</legend>
+        <div class="grid">
+          <div class="field">
+            <label for="academic_level">Academic level</label>
+            <select id="academic_level" name="academic_level" required>
+              <option value="" disabled selected>Select level</option>
+              <option value="High School">High School</option>
+              <option value="Undergraduate">Undergraduate</option>
+              <option value="Graduate">Graduate</option>
+            </select>
+            <small class="err" data-for="academic_level"></small>
+          </div>
+          <div class="field">
+            <label for="study_hours">Study hours per day</label>
+            <input type="number" id="study_hours" name="study_hours" min="0" max="24" step="0.1" placeholder="e.g. 4" required>
+            <small class="hint">0 – 24 hours</small><small class="err" data-for="study_hours"></small>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="ico">📱</span>Digital habits</legend>
+        <div class="grid">
+          <div class="field">
+            <label for="most_used_platform">Most used platform</label>
+            <select id="most_used_platform" name="most_used_platform" required>
+              <option value="" disabled selected>Select platform</option>
+              <option value="Facebook">Facebook</option>
+              <option value="LinkedI">LinkedIn</option>
+              <option value="Instagram">Instagram</option>
+              <option value="Snapchat">Snapchat</option>
+              <option value="Twitter">Twitter</option>
+              <option value="YouTube">YouTube</option>
+              <option value="TikTok">TikTok</option>
+              <option value="LINE">LINE</option>
+              <option value="KakaoTalk">KakaoTalk</option>
+              <option value="VKontakte">VKontakte</option>
+              <option value="WhatsAp">WhatsApp</option>
+              <option value="WeChat">WeChat</option>
+            </select>
+            <small class="err" data-for="most_used_platform"></small>
+          </div>
+          <div class="field">
+            <label for="purpose_of_use">Purpose of use</label>
+            <select id="purpose_of_use" name="purpose_of_use" required>
+              <option value="" disabled selected>Select purpose</option>
+              <option value="Networking">Networking</option>
+              <option value="Entertainment">Entertainment</option>
+              <option value="Education">Education</option>
+              <option value="News">News</option>
+            </select>
+            <small class="err" data-for="purpose_of_use"></small>
+          </div>
+          <div class="field">
+            <label for="avg_daily_usage_hours">Daily usage (hours)</label>
+            <input type="number" id="avg_daily_usage_hours" name="avg_daily_usage_hours" min="0" max="24" step="0.1" placeholder="e.g. 5.5" required>
+            <small class="hint">0 – 24 hours</small><small class="err" data-for="avg_daily_usage_hours"></small>
+          </div>
+          <div class="field">
+            <label for="daily_unlocks">Phone unlocks per day</label>
+            <input type="number" id="daily_unlocks" name="daily_unlocks" min="0" step="1" placeholder="e.g. 60" required>
+            <small class="hint">Whole number, 0 or more</small><small class="err" data-for="daily_unlocks"></small>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="ico">🌙</span>Lifestyle &amp; stress</legend>
+        <div class="grid">
+          <div class="field">
+            <label for="sleep_hours_per_night">Sleep per night (hours)</label>
+            <input type="number" id="sleep_hours_per_night" name="sleep_hours_per_night" min="0" max="24" step="0.1" placeholder="e.g. 7" required>
+            <small class="hint">0 – 24 hours</small><small class="err" data-for="sleep_hours_per_night"></small>
+          </div>
+          <div class="field">
+            <label for="physical_activity_hours">Physical activity (hours/day)</label>
+            <input type="number" id="physical_activity_hours" name="physical_activity_hours" min="0" max="24" step="0.1" placeholder="e.g. 1.5" required>
+            <small class="hint">0 – 24 hours</small><small class="err" data-for="physical_activity_hours"></small>
+          </div>
+          <div class="field full">
+            <label id="stressLabel">Stress level</label>
+            <div class="seg" role="radiogroup" aria-labelledby="stressLabel">
+              <input type="radio" name="stress_level" id="st-low" value="Low"><label for="st-low">Low</label>
+              <input type="radio" name="stress_level" id="st-med" value="Medium"><label for="st-med">Medium</label>
+              <input type="radio" name="stress_level" id="st-high" value="High"><label for="st-high">High</label>
+              <input type="radio" name="stress_level" id="st-vh" value="Very High"><label for="st-vh">Very High</label>
+            </div>
+            <small class="err" data-for="stress_level"></small>
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="actions">
+        <button type="button" class="btn ghost" id="resetBtn">Clear form</button>
+        <button type="submit" class="btn primary" id="submitBtn">
+          <span class="spinner" aria-hidden="true"></span>
+          <span class="btn-label">Predict score</span>
+        </button>
+      </div>
+    </form>
+  </section>
+
+  <!-- RIGHT: RESULTS -->
+  <aside class="glass result-panel" aria-live="polite" aria-labelledby="resTitle">
+    <div class="panel-head">
+      <h2 id="resTitle">Result dashboard</h2>
+      <p>Your prediction appears here after you submit the form.</p>
+    </div>
+
+    <div class="meter-wrap">
+      <svg class="meter" viewBox="0 0 220 220" role="img" aria-label="Mental health score meter">
+        <defs>
+          <linearGradient id="meterGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#14b8a6"/><stop offset="1" stop-color="#6366f1"/>
+          </linearGradient>
+        </defs>
+        <circle class="track" cx="110" cy="110" r="94"/>
+        <circle class="bar" id="meterBar" cx="110" cy="110" r="94"/>
+      </svg>
+      <div class="meter-center">
+        <div class="score" id="scoreValue">–</div>
+        <div class="score-max">out of 10</div>
+      </div>
+    </div>
+
+    <div class="risk-row">
+      <div class="chip" id="riskChip" data-level="none">No prediction yet</div>
+    </div>
+
+    <div class="info-card" id="recoCard">
+      <h3>Recommendation</h3>
+      <p id="recoText">Fill in the form and select <strong>Predict score</strong> to see tailored guidance.</p>
+    </div>
+
+    <div class="info-card status-card" id="statusCard" data-state="idle">
+      <div class="status-icon" id="statusIcon">○</div>
+      <div>
+        <h3>Prediction status</h3>
+        <p id="statusText">Waiting for input</p>
+      </div>
+    </div>
+
+    <p class="disclaimer">This is a statistical estimate from a machine learning model, not a clinical diagnosis. If you are worried about your wellbeing, please talk to a qualified professional.</p>
+  </aside>
+</main>
+
+<div class="toast-region" id="toastRegion" aria-live="assertive"></div>
+<script src="script.js"></script>
+</body>
+</html>
